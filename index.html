@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espaço Seguro - Informação e Direitos</title>
+    <style>
+        /* Variáveis de Cores e Tamanho de Fonte (Padrão: Modo Claro) */
+        :root {
+            --font-size-base: 18px;
+            --bg-color: #f4f7f6;
+            --text-color: #333333;
+            --header-bg: #ffffff;
+            --card-bg: #ffffff;
+            --primary-color: #004080;
+            --primary-border: #002b5c;
+            --acc-btn-bg: #ffffff;
+            --acc-btn-text: #004080;
+            --help-bg: #fff3cd;
+            --help-border: #ffeeba;
+            --help-text: #856404;
+        }
+
+        /* Variáveis para o Modo Escuro */
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --header-bg: #1e1e1e;
+            --card-bg: #1e1e1e;
+            --primary-color: #4da6ff;
+            --primary-border: #80bfff;
+            --acc-btn-bg: #2d2d2d;
+            --acc-btn-text: #ffffff;
+            --help-bg: #332701;
+            --help-border: #664d03;
+            --help-text: #ffda6a;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: var(--font-size-base);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Barra de Acessibilidade */
+        .accessibility-bar {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 4px solid var(--primary-border);
+        }
+
+        .accessibility-bar span {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .accessibility-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .acc-btn {
+            background-color: var(--acc-btn-bg);
+            color: var(--acc-btn-text);
+            border: 2px solid #ffffff;
+            padding: 10px 15px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: opacity 0.2s;
+        }
+
+        .acc-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Cabeçalho Principal */
+        header {
+            background-color: var(--header-bg);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--primary-border);
+            transition: background-color 0.3s;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.8em;
+        }
+
+        /* Botão de Ajuda Rápida em Destaque */
+        .emergency-container {
+            margin: 20px;
+            text-align: center;
+        }
+
+        .btn-emergency {
+            background-color: #d9534f;
+            color: white;
+            border: none;
+            padding: 20px 30px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .btn-emergency:hover {
+            background-color: #c9302c;
+        }
+
+        /* Conteúdo Principal */
+        main {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-left: 6px solid var(--primary-color);
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: background-color 0.3s;
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        /* Modal / Caixa de Ajuda Rápida */
+        .help-box {
+            display: none;
+            background-color: var(--help-bg);
+            border: 2px solid var(--help-border);
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            color: var(--help-text);
+        }
+
+        .help-box h3 {
+            margin-top: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--primary-border);
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menu de Acessibilidade -->
+    <div class="accessibility-bar" role="region" aria-label="Menu de Acessibilidade">
+        <span>Acessibilidade e Cores:</span>
+        <div class="accessibility-buttons">
+            <button class="acc-btn" onclick="mudarFonte('aum')" aria-label="Aumentar fonte">A+</button>
+            <button class="acc-btn" onclick="mudarFonte('dim')" aria-label="Diminuir fonte">A-</button>
+            <button class="acc-btn" id="btn-tema" onclick="alternarTema()" aria-label="Alternar modo claro e escuro">🌙 Tema Escuro</button>
+            <button class="acc-btn" onclick="lerPagina()" aria-label="Ouvir leitura em voz alta">🔊 Ouvir Página</button>
+        </div>
+    </div>
+
+    <!-- Cabeçalho -->
+    <header>
+        <h1>Espaço Seguro para Você</h1>
+        <p>Informações claras e confiáveis sobre seus direitos na internet.</p>
+    </header>
+
+    <main id="conteudo-principal">
+        <!-- Botão de Ajuda Rápida -->
+        <div class="emergency-container">
+            <button class="btn-emergency" onclick="toggleAjuda()">🚨 Preciso de Ajuda Rápida / Golpes na Internet</button>
+        </div>
+
+        <!-- Seção de Ajuda Rápida (Oculta por padrão) -->
+        <div id="painel-ajuda" class="help-box">
+            <h3>Conselhos Rápidos em Caso de Dúvida ou Golpe:</h3>
+            <ul>
+                <li><strong>Não clique</strong> em links suspeitos enviados por mensagens de texto ou redes sociais.</li>
+                <li><strong>Nunca informe</strong> suas senhas, números de cartão de crédito ou dados pessoais para desconhecidos.</li>
+                <li>Se sofreu fraude, avise imediatamente seu banco e registre um boletim de ocorrência.</li>
+            </ul>
+        </div>
+
+        <!-- Seção 1: Marco Civil da Internet -->
+        <section class="card">
+            <h2>Nossos Direitos: Marco Civil da Internet</h2>
+            <p>O <strong>Marco Civil da Internet</strong> (Lei nº 12.965/2014) garante que você tem direito à privacidade, ao sigilo das suas conversas e comunicações privadas, e à proteção dos seus registros de acesso na rede. Ninguém pode usar seus dados sem o seu consentimento claro.</p>
+        </section>
+
+        <!-- Seção 2: LGPD (Lei Geral de Proteção de Dados) -->
+        <section class="card">
+            <h2>Seus Dados e a LGPD</h2>
+            <p>A <strong>LGPD</strong> (Lei nº 13.709/2018) protege suas informações pessoais (como nome, CPF, endereço e telefone). As empresas e órgãos públicos só podem coletar o que for necessário e devem avisar claramente o motivo de estarem usando os seus dados.</p>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 - Aplicação Desenvolvida com Foco em Acessibilidade e Cidadania.</p>
+    </footer>
+
+    <!-- Script de Funcionalidades -->
+    <script>
+        // Função para Aumentar e Diminuir a Fonte
+        let tamanhoAtual = 18;
+        function mudarFonte(acao) {
+            if (acao === 'aum' && tamanhoAtual < 26) {
+                tamanhoAtual += 2;
+            } else if (acao === 'dim' && tamanhoAtual > 14) {
+                tamanhoAtual -= 2;
+            }
+            document.documentElement.style.setProperty('--font-size-base', tamanhoAtual + 'px');
+        }
+
+        // Função para Alternar entre Tema Claro e Tema Escuro
+        function alternarTema() {
+            const htmlTag = document.documentElement;
+            const btnTema = document.getElementById('btn-tema');
+
+            if (htmlTag.getAttribute('data-theme') === 'dark') {
+                htmlTag.removeAttribute('data-theme');
+                btnTema.innerText = '🌙 Tema Escuro';
+            } else {
+                htmlTag.setAttribute('data-theme', 'dark');
+                btnTema.innerText = '☀️ Tema Claro';
+            }
+        }
+
+        // Função para Mostrar/Ocultar o Painel de Ajuda Rápida
+        function toggleAjuda() {
+            const painel = document.getElementById('painel-ajuda');
+            if (painel.style.display === 'block') {
+                painel.style.display = 'none';
+            } else {
+                painel.style.display = 'block';
+                painel.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Função de Leitura em Voz Alta
+        function lerPagina() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+
+                const texto = document.getElementById('conteudo-principal').innerText;
+                const mensagem = new SpeechSynthesisUtterance(texto);
+                mensagem.lang = 'pt-BR';
+                mensagem.rate = 1.0;
+
+                window.speechSynthesis.speak(mensagem);
+            } else {
+                alert('Seu navegador não suporta a função de leitura em voz alta.');
+            }
+        }
+    </script>
+
+</body>
+</html>
